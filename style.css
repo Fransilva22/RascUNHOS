@@ -1,0 +1,537 @@
+/* ==========================================================================
+   VARIÁVEIS GLOBAIS DE DESIGN (Fácil Customização)
+   ========================================================================== */
+:root {
+    /* Paleta de Cores Obrigatória */
+    --cor-verde: #00ff66;
+    --cor-verde-escuro: #004d1f;
+    --cor-azul-claro: #00e5ff;
+    --cor-azul-profundo: #0a192f;
+    --cor-amarelo: #ffff00;
+    --cor-branco: #ffffff;
+    --cor-preto: #05050a;
+    --cor-cinza-painel: rgba(15, 23, 42, 0.85);
+
+    /* Tipografia Fluida (clamp) */
+    --fonte-principal: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --tamanho-titulo-hero: clamp(2rem, 5vw + 1rem, 4.5rem);
+    --tamanho-sub-hero: clamp(1rem, 1.5vw + 0.5rem, 1.5rem);
+    --tamanho-h2: clamp(1.5rem, 2.5vw + 0.5rem, 2.5rem);
+    --tamanho-corpo: clamp(1rem, 0.5vw + 0.75rem, 1.2rem);
+
+    /* Efeitos e Bordas */
+    --raio-borda: 16px;
+    --sombra-futurista: 0 8px 32px 0 rgba(0, 229, 255, 0.15);
+    --sombra-neon-verde: 0 0 15px var(--cor-verde);
+    --sombra-neon-azul: 0 0 15px var(--cor-azul-claro);
+    --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Suporte Dinâmico ao Modo Claro/Inversão Acessível */
+body.light-theme {
+    --cor-preto: #f0f4f8;
+    --cor-branco: #0a192f;
+    --cor-azul-profundo: #ffffff;
+    --cor-cinza-painel: rgba(230, 240, 250, 0.9);
+    --cor-verde-escuro: #ccffd6;
+    --cor-verde: #00aa44;
+    --cor-azul-claro: #0088cc;
+    --sombra-futurista: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: var(--transicao);
+}
+
+/* Link de Pular para o Conteúdo (Acessibilidade Teclado) */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    background: var(--cor-azul-claro);
+    color: #000;
+    padding: 10px 20px;
+    z-index: 9999;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: top 0.2s;
+}
+.skip-link:focus {
+    top: 20px;
+}
+
+/* ==========================================================================
+   PAINEL FLUTUANTE DE ACESSIBILIDADE
+   ========================================================================== */
+.acessibilidade-painel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--cor-cinza-painel);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--cor-azul-claro);
+    padding: 10px;
+    border-radius: var(--raio-borda);
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+    box-shadow: var(--sombra-futurista);
+}
+
+.acessibilidade-painel button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cor-branco);
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: var(--transicao);
+}
+
+.acessibilidade-painel button:hover,
+.acessibilidade-painel button:focus {
+    background: var(--cor-azul-claro);
+    color: #000;
+    border-color: var(--cor-azul-claro);
+    box-shadow: var(--sombra-neon-azul);
+    outline: none;
+}
+
+/* ==========================================================================
+   CABEÇALHO E NAVEGAÇÃO
+   ========================================================================== */
+.futuristic-header {
+    width: 100%;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 5, 10, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--cor-branco);
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--cor-verde);
+}
+
+.futuristic-header nav ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+}
+
+.futuristic-header nav a {
+    color: var(--cor-branco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transicao);
+    position: relative;
+    padding: 4px 0;
+}
+
+.futuristic-header nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--cor-verde);
+    transition: var(--transicao);
+}
+
+.futuristic-header nav a:hover::after,
+.futuristic-header nav a:focus::after {
+    width: 100%;
+}
+
+.futuristic-header nav a:hover {
+    color: var(--cor-verde);
+}
+
+/* ==========================================================================
+   HERO SECTION (Visual Agrotech Futurista)
+   ========================================================================== */
+.hero-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 40px 5%;
+    text-align: center;
+    background: radial-gradient(circle at center, var(--cor-verde-escuro) 0%, var(--cor-preto) 100%);
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: linear-gradient(rgba(0, 255, 102, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(500px) rotateX(60deg);
+    top: -50%;
+    animation: gridMove 20s linear infinite;
+    z-index: 1;
+}
+
+@keyframes gridMove {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+}
+
+.hero-content h1 {
+    font-size: var(--tamanho-titulo-hero);
+    font-weight: 900;
+    color: var(--cor-branco);
+    text-shadow: 0 0 20px rgba(0, 255, 102, 0.6);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.hero-content .subtitle {
+    font-size: var(--tamanho-sub-hero);
+    color: var(--cor-azul-claro);
+    margin-bottom: 40px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 35px;
+    background: transparent;
+    border: 2px solid var(--cor-verde);
+    color: var(--cor-verde);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: var(--raio-borda);
+    transition: var(--transicao);
+    box-shadow: inset 0 0 0 0 var(--cor-verde);
+}
+
+.cta-button:hover, .cta-button:focus {
+    color: var(--cor-preto);
+    background: var(--cor-verde);
+    box-shadow: var(--sombra-neon-verde);
+    outline: none;
+}
+
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL (BLOCOS MODERNOS EM GRID / FLEX)
+   ========================================================================== */
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+.conteudo-bloco {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 100px;
+    background: var(--cor-cinza-painel);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-futurista);
+    position: relative;
+    overflow: hidden;
+}
+
+.conteudo-bloco::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--cor-azul-claro);
+}
+
+.bloco-invertido .texto-wrapper { order: 2; }
+.bloco-invertido .imagem { order: 1; }
+
+.conteudo-bloco h2 {
+    font-size: var(--tamanho-h2);
+    color: var(--cor-verde);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.conteudo-bloco p {
+    font-size: var(--tamanho-corpo);
+    color: rgba(255, 255, 255, 0.85);
+    text-align: justify;
+}
+
+/* Estilo do Espaço Reservado Obrigatório de Imagem */
+.imagem {
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 102, 0.1));
+    border: 2px dashed rgba(0, 229, 255, 0.4);
+    border-radius: var(--raio-borda);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transicao);
+}
+
+.imagem::after {
+    content: 'CONEXÃO HOLO-DIGITAL ACTIVE';
+    position: absolute;
+    bottom: 15px;
+    font-size: 0.75rem;
+    font-family: monospace;
+    color: var(--cor-azul-claro);
+    letter-spacing: 2px;
+}
+
+.imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    filter: saturate(1.2) hue-rotate(10deg);
+    transition: var(--transicao);
+}
+
+.imagem:hover {
+    border-color: var(--cor-verde);
+    box-shadow: var(--sombra-neon-azul);
+}
+
+/* ==========================================================================
+   SEÇÃO ENGAJAMENTO (GRID FORMULÁRIO + COMENTÁRIOS)
+   ========================================================================== */
+.engajamento-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.formulario-card, .comentarios-card {
+    background: var(--cor-cinza-painel);
+    border: 1px solid rgba(0, 255, 102, 0.2);
+    padding: 40px;
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-futurista);
+    display: flex;
+    flex-direction: column;
+}
+
+.formulario-card h3, .comentarios-card h3 {
+    font-size: 1.8rem;
+    color: var(--cor-azul-claro);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.mensagem-alerta {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cor-amarelo);
+    background: rgba(212, 175, 55, 0.1);
+    padding: 15px;
+    border-left: 4px solid var(--cor-amarelo);
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+
+.instrucoes-card {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--cor-branco);
+    letter-spacing: 1px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: var(--cor-branco);
+    font-size: 1rem;
+    transition: var(--transicao);
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: var(--cor-azul-claro);
+    box-shadow: 0 0 10px rgba(0, 225, 255, 0.3);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.input-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.form-row-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--cor-verde);
+    border: none;
+    color: var(--cor-preto);
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.submit-btn:hover, .submit-btn:focus {
+    box-shadow: var(--sombra-neon-verde);
+    filter: brightness(1.1);
+    outline: none;
+}
+
+.submit-btn.secondary { background: var(--cor-azul-claro); }
+.submit-btn.secondary:hover, .submit-btn.secondary:focus { box-shadow: var(--sombra-neon-azul); }
+
+.comentarios-feed {
+    margin-top: 30px;
+    max-height: 250px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.comentario-item {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.autor-tag {
+    font-family: monospace;
+    color: var(--cor-verde);
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.futuristic-footer {
+    background: var(--cor-preto);
+    border-top: 1px solid rgba(0, 229, 255, 0.2);
+    padding: 40px 5% 20px 5%;
+    margin-top: 100px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.footer-content a { color: var(--cor-azul-claro); text-decoration: none; font-weight: bold; }
+.footer-content a:hover { text-decoration: underline; }
+
+.footer-bottom {
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 20px;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE INTEGRAL (320px até 2560px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .conteudo-bloco, .bloco-invertido { grid-template-columns: 1fr; gap: 30px; }
+    .bloco-invertido .texto-wrapper { order: unset; }
+    .bloco-invertido .imagem { order: unset; }
+    .engajamento-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .futuristic-header { flex-direction: column; gap: 15px; }
+    .acessibilidade-painel { position: static; width: 100%; justify-content: center; border-radius: 0; }
+    .form-row-duo { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1800px) {
+    .main-container { max-width: 1800px; }
+}
